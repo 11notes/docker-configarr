@@ -42,10 +42,12 @@ If you value security, simplicity and optimizations to the extreme, then this im
 # COMPARISON 🏁
 Below you find a comparison between this image and the most used or original one.
 
-| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures
-| ---: | ---: | :---: | :---: | :---: |
-| 11notes/configarr | 97MB | 1000:1000 | ✅ | amd64, arm64 |
-| raydak-labs/configarr | 213MB | 0:0 | ❌ | amd64, arm64 |
+| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures | total fixable CVEs<sup>*</sup> (critical/high/medium)
+| ---: | ---: | :---: | :---: | :---: | :--- |
+| 11notes/configarr | 97MB | 1000:1000 | ✅ | amd64, arm64 | 0/0/0 |
+| raydak-labs/configarr | 213MB | 0:0 | ❌ | amd64, arm64 | 0/0/0 |
+
+<sup>*</sup> *The numbers show the total amount of CVEs present in the image that would have a fix available but the fix was not applied. Not every CVE is dangerous for the end user of this image.*
 
 # VOLUMES 📁
 * **/configarr/etc** - Directory of your config
@@ -64,7 +66,7 @@ x-lockdown: &lockdown
 
 services:
   configarr:
-    image: "11notes/configarr:1.41.1"
+    image: "11notes/configarr:1.42.0"
     <<: *lockdown
     environment:
       TZ: "Europe/Zurich"
@@ -103,18 +105,18 @@ To find out how you can change the default UID/GID of this container image, cons
 # MAIN TAGS 🏷️
 These are the main tags for the image. There is also a tag for each commit and its shorthand sha256 value.
 
-* [1.41.1](https://hub.docker.com/r/11notes/configarr/tags?name=1.41.1)
+* [1.42.0](https://hub.docker.com/r/11notes/configarr/tags?name=1.42.0)
 
 ### There is no latest tag, what am I supposed to do about updates?
-It is my opinion that the ```:latest``` tag is a bad habbit and should not be used at all. Many developers introduce **breaking changes** in new releases. This would messed up everything for people who use ```:latest```. If you don’t want to change the tag to the latest [semver](https://semver.org/), simply use the short versions of [semver](https://semver.org/). Instead of using ```:1.41.1``` you can use ```:1``` or ```:1.41```. Since on each new version these tags are updated to the latest version of the software, using them is identical to using ```:latest``` but at least fixed to a major or minor version. Which in theory should not introduce breaking changes.
+It is my opinion that the ```:latest``` tag is a bad habbit and should not be used at all. Many developers introduce **breaking changes** in new releases. This would messed up everything for people who use ```:latest```. If you don’t want to change the tag to the latest [semver](https://semver.org/), simply use the short versions of [semver](https://semver.org/). Instead of using ```:1.42.0``` you can use ```:1``` or ```:1.42```. Since on each new version these tags are updated to the latest version of the software, using them is identical to using ```:latest``` but at least fixed to a major or minor version. Which in theory should not introduce breaking changes.
 
 If you still insist on having the bleeding edge release of this app, simply use the ```:rolling``` tag, but be warned! You will get the latest version of the app instantly, regardless of breaking changes or security issues or what so ever. You do this at your own risk!
 
 # REGISTRIES ☁️
 ```
-docker pull 11notes/configarr:1.41.1
-docker pull ghcr.io/11notes/configarr:1.41.1
-docker pull quay.io/11notes/configarr:1.41.1
+docker pull 11notes/configarr:1.42.0
+docker pull ghcr.io/11notes/configarr:1.42.0
+docker pull quay.io/11notes/configarr:1.42.0
 ```
 
 # SOURCE 💾
@@ -139,4 +141,4 @@ docker pull quay.io/11notes/configarr:1.41.1
 # ElevenNotes™️
 This image is provided to you at your own risk. Always make backups before updating an image to a different version. Check the [releases](https://github.com/11notes/docker-configarr/releases) for breaking changes. If you have any problems with using this image simply raise an [issue](https://github.com/11notes/docker-configarr/issues), thanks. If you have a question or inputs please create a new [discussion](https://github.com/11notes/docker-configarr/discussions) instead of an issue. You can find all my other repositories on [github](https://github.com/11notes?tab=repositories).
 
-*created 29.11.2026, 06:02:50 (CET)*
+*created 18.12.2026, 06:07:23 (CET)*
